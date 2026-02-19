@@ -1,0 +1,549 @@
+.calendario-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #e2e8f0;
+}
+
+.header-calendario {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.header-calendario h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: #60a5fa;
+}
+
+.controles-vista {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-vista {
+  padding: 10px 20px;
+  background-color: #334155;
+  color: #e2e8f0;
+  border: 2px solid #475569;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.btn-vista:hover {
+  background-color: #475569;
+}
+
+.btn-vista.activo {
+  background-color: #60a5fa;
+  border-color: #60a5fa;
+  color: #000;
+  font-weight: bold;
+}
+
+/* Agregar tarea */
+.agregar-tarea-calendario {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  background-color: #1e293b;
+  padding: 20px;
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.agregar-tarea-calendario input {
+  padding: 10px 15px;
+  border: 1px solid #475569;
+  border-radius: 5px;
+  background-color: #0f172a;
+  color: #e2e8f0;
+  font-size: 1rem;
+}
+
+.agregar-tarea-calendario input::placeholder {
+  color: #94a3b8;
+}
+
+.agregar-tarea-calendario button {
+  padding: 10px 25px;
+  background-color: #10b981;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.agregar-tarea-calendario button:hover {
+  background-color: #059669;
+}
+
+/* ===== VISTA DE MES ===== */
+.calendario-mes {
+  background-color: #1e293b;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.controles-mes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.controles-mes h2 {
+  margin: 0;
+  color: #60a5fa;
+  flex: 1;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.controles-mes button {
+  padding: 8px 15px;
+  background-color: #334155;
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.controles-mes button:hover {
+  background-color: #475569;
+}
+
+.dias-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.encabezado-dia {
+  text-align: center;
+  font-weight: bold;
+  color: #60a5fa;
+  padding: 10px;
+  font-size: 0.9rem;
+}
+
+.grid-calendario {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.dia {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 10px;
+  min-height: 120px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dia:hover:not(.vacio) {
+  background-color: #1e293b;
+  border-color: #60a5fa;
+  box-shadow: 0 0 10px rgba(96, 165, 250, 0.2);
+}
+
+.dia.hoy {
+  background-color: #1e3a8a;
+  border-color: #3b82f6;
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+}
+
+.dia.vacio {
+  background-color: #0a0f1a;
+  border: none;
+}
+
+.numero-dia {
+  font-weight: bold;
+  color: #60a5fa;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.tareas-dia {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.etiqueta-tarea {
+  background-color: #ec4899;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.mas-tareas {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-style: italic;
+}
+
+/* ===== VISTA DE SEMANA ===== */
+.calendario-semana {
+  background-color: #1e293b;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.controles-semana {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.controles-semana h2 {
+  margin: 0;
+  color: #60a5fa;
+  flex: 1;
+  text-align: center;
+}
+
+.controles-semana button {
+  padding: 8px 15px;
+  background-color: #334155;
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.controles-semana button:hover {
+  background-color: #475569;
+}
+
+.grid-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+}
+
+.dia-semana {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 15px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+.dia-semana.hoy-semana {
+  background-color: #1e3a8a;
+  border-color: #3b82f6;
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+}
+
+.header-dia-semana {
+  text-align: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #334155;
+}
+
+.nombre-dia {
+  color: #60a5fa;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.fecha-semana {
+  color: #e2e8f0;
+  font-weight: bold;
+  font-size: 1.3rem;
+  margin-top: 5px;
+}
+
+.tareas-semana {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.item-tarea-semana {
+  background-color: #1e293b;
+  border-left: 4px solid #ec4899;
+  padding: 10px;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.item-tarea-semana span {
+  flex: 1;
+  color: #e2e8f0;
+}
+
+.item-tarea-semana button {
+  background-color: #10b981;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: background-color 0.3s ease;
+}
+
+.item-tarea-semana button:hover {
+  background-color: #059669;
+}
+
+.sin-tareas {
+  color: #64748b;
+  font-style: italic;
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* ===== VISTA DE DÍA ===== */
+.calendario-dia {
+  background-color: #1e293b;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.controles-dia {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.controles-dia h2 {
+  margin: 0;
+  color: #60a5fa;
+  flex: 1;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.controles-dia button {
+  padding: 8px 15px;
+  background-color: #334155;
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.controles-dia button:hover {
+  background-color: #475569;
+}
+
+.contenido-dia {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.lista-tareas-dia h3 {
+  color: #60a5fa;
+  margin: 0 0 15px 0;
+  font-size: 1.3rem;
+}
+
+.sin-tareas-dia {
+  color: #64748b;
+  text-align: center;
+  padding: 30px;
+  font-style: italic;
+}
+
+.tarea-grande {
+  background-color: #0f172a;
+  border-left: 5px solid #ec4899;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+}
+
+.tarea-grande:hover {
+  background-color: #1e293b;
+  box-shadow: 0 0 10px rgba(236, 72, 153, 0.2);
+}
+
+.tarea-grande input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #10b981;
+}
+
+.tarea-grande span {
+  flex: 1;
+  color: #e2e8f0;
+  font-size: 1.1rem;
+}
+
+.btn-eliminar {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.btn-eliminar:hover {
+  background-color: #dc2626;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .grid-semana {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .encabezado-dia {
+    font-size: 0.8rem;
+  }
+
+  .numero-dia {
+    font-size: 0.85rem;
+  }
+
+  .etiqueta-tarea {
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-semana {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-calendario {
+    gap: 6px;
+  }
+
+  .semana {
+    gap: 6px;
+  }
+
+  .dia {
+    min-height: 100px;
+    padding: 8px;
+  }
+
+  .controles-mes,
+  .controles-semana,
+  .controles-dia {
+    flex-direction: column;
+  }
+
+  .controles-mes h2,
+  .controles-semana h2,
+  .controles-dia h2 {
+    width: 100%;
+  }
+
+  .agregar-tarea-calendario {
+    flex-direction: column;
+  }
+
+  .agregar-tarea-calendario input,
+  .agregar-tarea-calendario button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-semana {
+    grid-template-columns: 1fr;
+  }
+
+  .dias-semana {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+
+  .encabezado-dia {
+    padding: 5px;
+    font-size: 0.7rem;
+  }
+
+  .dias-semana {
+    margin-bottom: 10px;
+  }
+
+  .semana {
+    gap: 4px;
+  }
+
+  .dia {
+    min-height: 80px;
+    padding: 6px;
+  }
+
+  .numero-dia {
+    font-size: 0.8rem;
+  }
+
+  .etiqueta-tarea {
+    font-size: 0.6rem;
+    padding: 2px 4px;
+  }
+
+  .header-calendario {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .controles-vista {
+    width: 100%;
+    justify-content: space-around;
+  }
+
+  .btn-vista {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+}

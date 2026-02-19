@@ -1,0 +1,3 @@
+.mini-map-wrapper{width:100%;display:flex;justify-content:center;align-items:center}
+.mini-map-container{width:100%;height:220px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);box-shadow:0 8px 20px rgba(2,6,23,0.6)}
+@media(max-width:640px){.mini-map-container{height:160px}}

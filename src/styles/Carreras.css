@@ -1,0 +1,1162 @@
+.carreras-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #e2e8f0;
+  padding: 0;
+}
+
+.header-carreras {
+  margin-bottom: 35px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #334155;
+}
+
+.header-carreras h1 {
+  margin: 0 0 10px 0;
+  font-size: 2.2rem;
+  color: #60a5fa;
+  background: linear-gradient(135deg, #60a5fa, #10b981);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitulo {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+/* ===== Modal TAXÍMETRO ===== */
+.modal-taximetro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.taximetro-contenido {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border: 3px solid #60a5fa;
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 0 50px rgba(96, 165, 250, 0.5);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.taximetro-contenido h2 {
+  margin: 0 0 20px 0;
+  text-align: center;
+  color: #60a5fa;
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+}
+
+/* Info del Taxímetro */
+.info-taxi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 25px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  background-color: #1e293b;
+  border-radius: 6px;
+  border-left: 3px solid #60a5fa;
+}
+
+.info-item.error {
+  border-left-color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.info-label {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-valor {
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.tiempo-display {
+  color: #f59e0b;
+  font-size: 1.1rem;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+}
+
+.gps-display {
+  color: #10b981;
+}
+
+.info-item.error .info-valor {
+  color: #ef4444;
+  font-size: 0.85rem;
+}
+
+.taximetro-display {
+  background: linear-gradient(135deg, #000, #1a1a1a);
+  padding: 30px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+  border: 2px solid #60a5fa;
+  box-shadow: inset 0 0 20px rgba(96, 165, 250, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.km-display {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.km-numero {
+  font-size: 4rem;
+  font-weight: bold;
+  color: #10b981;
+  font-family: 'Courier New', monospace;
+  text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+  letter-spacing: 3px;
+}
+
+.km-unidad {
+  font-size: 1.5rem;
+  color: #60a5fa;
+  font-weight: bold;
+}
+
+.gasto-gasolina-display {
+  text-align: center;
+  color: #e2e8f0;
+  font-size: 1rem;
+  padding: 12px;
+  background: rgba(245, 158, 11, 0.1);
+  border-radius: 8px;
+  border: 1px solid #f59e0b;
+}
+
+.gasto-gasolina-display strong {
+  color: #f59e0b;
+  font-size: 1.2rem;
+}
+
+.controles-km {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-km {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-menos {
+  background-color: #ef4444;
+  color: white;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.btn-menos:hover {
+  background-color: #dc2626;
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
+}
+
+.btn-mas {
+  background-color: #10b981;
+  color: white;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.btn-mas:hover {
+  background-color: #059669;
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+}
+
+.botones-rapidos {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-suma-rapida {
+  padding: 10px 15px;
+  background-color: #334155;
+  color: #e2e8f0;
+  border: 2px solid #60a5fa;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.btn-suma-rapida:hover {
+  background-color: #60a5fa;
+  color: #000;
+  transform: translateY(-2px);
+}
+
+.form-taximetro {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-grupo label {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.botones-taximetro {
+  display: flex;
+  gap: 15px;
+}
+
+.btn-finalizar {
+  flex: 1;
+  padding: 15px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-finalizar:hover {
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+  transform: translateY(-2px);
+}
+
+.btn-cancelar {
+  flex: 1;
+  padding: 15px;
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-cancelar:hover {
+  background-color: #dc2626;
+  box-shadow: 0 0 25px rgba(239, 68, 68, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Botón para iniciar taxímetro */
+.iniciar-taximetro-seccion {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.btn-iniciar-taximetro {
+  padding: 15px 40px;
+  background: linear-gradient(135deg, #60a5fa, #10b981);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(96, 165, 250, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-iniciar-taximetro:hover {
+  box-shadow: 0 6px 30px rgba(96, 165, 250, 0.6);
+  transform: translateY(-3px);
+}
+
+.formulario-carrera h3 {
+  margin: 0 0 20px 0;
+  color: #60a5fa;
+  font-size: 1.3rem;
+}
+
+/* Formulario */
+.formulario-carrera {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  border: 1px solid #334155;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.formulario-carrera h3 {
+  margin: 0 0 20px 0;
+  color: #60a5fa;
+  font-size: 1.3rem;
+}
+
+.inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-group small {
+  display: block;
+  color: #94a3b8;
+  margin-top: 4px;
+  font-size: 0.8rem;
+}
+
+.input-form {
+  padding: 12px 15px;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  background-color: #0f172a;
+  color: #e2e8f0;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.input-form:hover {
+  border-color: #60a5fa;
+}
+
+.input-form:focus {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.3);
+  background-color: #1e293b;
+}
+
+.btn-agregar-carrera {
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-agregar-carrera:hover {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-agregar-carrera:active {
+  transform: translateY(0);
+}
+
+/* Resumen General */
+.resumen-general {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.tarjeta-resumen {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 2px solid #334155;
+  transition: all 0.3s ease;
+}
+
+.tarjeta-resumen:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.tarjeta-resumen.total {
+  border-color: #60a5fa;
+  background: linear-gradient(135deg, rgba(96, 165, 250, 0.1), rgba(96, 165, 250, 0.05));
+}
+
+.tarjeta-resumen.gastos {
+  border-color: #ef4444;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.05));
+}
+
+.tarjeta-resumen.ganancia {
+  border-color: #10b981;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05));
+}
+
+.tarjeta-resumen.carreras-count {
+  border-color: #f59e0b;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05));
+}
+
+.tarjeta-resumen .icono {
+  font-size: 2.5rem;
+}
+
+.tarjeta-resumen .contenido h4 {
+  margin: 0 0 5px 0;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tarjeta-resumen .valor {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #60a5fa;
+}
+
+.tarjeta-resumen.gastos .valor {
+  color: #ef4444;
+}
+
+.tarjeta-resumen.ganancia .valor {
+  color: #10b981;
+}
+
+.tarjeta-resumen.carreras-count .valor {
+  color: #f59e0b;
+}
+
+/* Métodos de Pago */
+.metodos-pago {
+  margin-bottom: 30px;
+}
+
+.metodos-pago h3 {
+  color: #60a5fa;
+  margin: 0 0 15px 0;
+  font-size: 1.2rem;
+}
+
+.tarjetas-metodos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.tarjeta-metodo {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 2px solid #334155;
+  transition: all 0.3s ease;
+}
+
+.tarjeta-metodo:hover {
+  transform: translateY(-5px);
+}
+
+.tarjeta-metodo.efectivo {
+  border-color: #84cc16;
+  background: linear-gradient(135deg, rgba(132, 204, 22, 0.1), rgba(132, 204, 22, 0.05));
+}
+
+.tarjeta-metodo.qr {
+  border-color: #06b6d4;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(6, 182, 212, 0.05));
+}
+
+.tarjeta-metodo.transferencia {
+  border-color: #a78bfa;
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.1), rgba(167, 139, 250, 0.05));
+}
+
+.metodo-icono {
+  font-size: 2rem;
+}
+
+.metodo-info h4 {
+  margin: 0 0 8px 0;
+  color: #e2e8f0;
+  font-size: 1rem;
+}
+
+.metodo-info .monto {
+  margin: 0 0 5px 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #60a5fa;
+}
+
+.tarjeta-metodo.efectivo .monto {
+  color: #84cc16;
+}
+
+.tarjeta-metodo.qr .monto {
+  color: #06b6d4;
+}
+
+.tarjeta-metodo.transferencia .monto {
+  color: #a78bfa;
+}
+
+.metodo-info .cantidad {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+/* Controles */
+.controles {
+  margin-bottom: 30px;
+}
+
+.filtros h3 {
+  color: #60a5fa;
+  margin: 0 0 12px 0;
+  font-size: 1.1rem;
+}
+
+.filtros {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filtro {
+  padding: 8px 16px;
+  background-color: #334155;
+  color: #e2e8f0;
+  border: 2px solid #475569;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.filtro:hover {
+  border-color: #60a5fa;
+  background-color: #475569;
+}
+
+.filtro.activo {
+  background-color: #60a5fa;
+  color: #000;
+  border-color: #60a5fa;
+  font-weight: bold;
+}
+
+/* Historial */
+.historial-carreras {
+  background-color: #1e293b;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+}
+
+.historial-carreras h3 {
+  margin: 0 0 20px 0;
+  color: #60a5fa;
+  font-size: 1.3rem;
+}
+
+.sin-datos {
+  text-align: center;
+  padding: 50px 20px;
+  color: #64748b;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+.grupo-fecha-carreras {
+  margin-bottom: 25px;
+  background-color: #0f172a;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+
+.header-fecha {
+  background: linear-gradient(90deg, #1e293b, #0f172a);
+  padding: 15px 20px;
+  border-bottom: 2px solid #334155;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.fecha-titulo {
+  margin: 0;
+  color: #60a5fa;
+  text-transform: capitalize;
+  font-size: 1.1rem;
+}
+
+.stats-dia {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+.stat-item {
+  color: #94a3b8;
+}
+
+.stat-item.ingresos {
+  color: #10b981;
+}
+
+.stat-item.gastos {
+  color: #ef4444;
+}
+
+.stat-item.ganancia {
+  color: #60a5fa;
+}
+
+.stat-item strong {
+  color: #e2e8f0;
+  font-weight: bold;
+}
+
+.lista-carreras-dia {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-carrera {
+  background-color: #1e293b;
+  border-left: 5px solid #ec4899;
+  padding: 15px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.item-carrera:hover {
+  background-color: #334155;
+  box-shadow: 0 0 15px rgba(236, 72, 153, 0.2);
+  transform: translateX(5px);
+}
+
+.carrera-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hora-metodo {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hora {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.metodo-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.metodo-efectivo {
+  background-color: rgba(132, 204, 22, 0.2);
+  color: #84cc16;
+}
+
+.metodo-qr {
+  background-color: rgba(6, 182, 212, 0.2);
+  color: #06b6d4;
+}
+
+.metodo-transferencia {
+  background-color: rgba(167, 139, 250, 0.2);
+  color: #a78bfa;
+}
+
+.btn-eliminar {
+  padding: 4px 12px;
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.btn-eliminar:hover {
+  background-color: #dc2626;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+}
+
+.carrera-datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.dato {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  background-color: #0f172a;
+  border-radius: 4px;
+  border-left: 3px solid #334155;
+}
+
+.dato.ganancia-item {
+  grid-column: 1 / -1;
+  padding: 12px;
+  background-color: rgba(16, 185, 129, 0.1);
+  border: none;
+  border-left: 3px solid #10b981;
+  font-weight: bold;
+}
+
+.dato .label {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.dato .valor {
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  margin-top: 2px;
+}
+
+.dato .valor.ingresos {
+  color: #10b981;
+}
+
+.dato .valor.ganancia {
+  color: #60a5fa;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .inputs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .header-fecha {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stats-dia {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-carreras h1 {
+    font-size: 1.8rem;
+  }
+
+  .inputs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resumen-general {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tarjetas-metodos {
+    grid-template-columns: 1fr;
+  }
+
+  .filtros {
+    justify-content: center;
+  }
+
+  .carrera-datos {
+    grid-template-columns: 1fr;
+  }
+
+  .dato.ganancia-item {
+    grid-column: auto;
+  }
+
+  .stat-item {
+    font-size: 0.85rem;
+  }
+
+  .modal-taximetro {
+    padding: 10px;
+  }
+
+  .taximetro-contenido {
+    padding: 30px 20px;
+    max-width: 100%;
+  }
+
+  .info-taxi {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 12px;
+  }
+
+  .info-item {
+    padding: 8px;
+  }
+
+  .info-label {
+    font-size: 0.7rem;
+  }
+
+  .info-valor {
+    font-size: 0.9rem;
+  }
+
+  .tiempo-display {
+    font-size: 1rem;
+  }
+
+  .km-numero {
+    font-size: 3rem;
+  }
+
+  .btn-km {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+
+  .botones-rapidos {
+    gap: 5px;
+  }
+
+  .btn-suma-rapida {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-carreras h1 {
+    font-size: 1.5rem;
+  }
+
+  .formulario-carrera {
+    padding: 15px;
+  }
+
+  .resumen-general {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta-resumen {
+    padding: 15px;
+  }
+
+  .tarjeta-resumen .icono {
+    font-size: 2rem;
+  }
+
+  .tarjeta-resumen .valor {
+    font-size: 1.5rem;
+  }
+
+  .filtros {
+    gap: 5px;
+  }
+
+  .filtro {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  .item-carrera {
+    padding: 12px;
+  }
+
+  .carrera-header {
+    gap: 8px;
+  }
+
+  .hora {
+    font-size: 0.85rem;
+  }
+
+  .metodo-badge {
+    padding: 3px 8px;
+    font-size: 0.75rem;
+  }
+
+  .btn-eliminar {
+    padding: 3px 8px;
+    font-size: 0.8rem;
+  }
+
+  .dato .label,
+  .dato .valor {
+    font-size: 0.9rem;
+  }
+
+  .modal-taximetro {
+    padding: 5px;
+  }
+
+  .taximetro-contenido {
+    padding: 20px 15px;
+    border-radius: 15px;
+  }
+
+  .taximetro-contenido h2 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+
+  .info-taxi {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 15px;
+    padding: 10px;
+  }
+
+  .info-item {
+    padding: 6px;
+  }
+
+  .info-label {
+    font-size: 0.65rem;
+  }
+
+  .info-valor {
+    font-size: 0.85rem;
+  }
+
+  .tiempo-display {
+    font-size: 0.95rem;
+  }
+
+  .taximetro-display {
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .km-numero {
+    font-size: 2.5rem;
+  }
+
+  .km-unidad {
+    font-size: 1.2rem;
+  }
+
+  .controles-km {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .btn-km {
+    width: 45px;
+    height: 45px;
+    font-size: 1.3rem;
+  }
+
+  .botones-rapidos {
+    gap: 5px;
+  }
+
+  .btn-suma-rapida {
+    padding: 8px 10px;
+    font-size: 0.75rem;
+    flex: 1;
+    min-width: 50px;
+  }
+
+  .form-taximetro {
+    gap: 12px;
+  }
+
+  .botones-taximetro {
+    gap: 10px;
+  }
+
+  .btn-finalizar,
+  .btn-cancelar {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+
+  .btn-iniciar-taximetro {
+    padding: 12px 30px;
+    font-size: 1rem;
+  }
+}
+
+/* Capital Inicial Section */
+.capital-inicial-seccion {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0.05) 100%);
+  border: 2px solid rgba(34, 197, 94, 0.3);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 30px 0;
+}
+
+.capital-inicial-seccion h3 {
+  margin-top: 0;
+  color: #22c55e;
+  font-size: 1.2rem;
+}
+
+.capital-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.capital-input {
+  flex: 1;
+  min-width: 150px;
+  padding: 10px 15px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 2px solid rgba(34, 197, 94, 0.3);
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.capital-input:focus {
+  outline: none;
+  border-color: #22c55e;
+}
+
+.btn-actualizar-capital {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-actualizar-capital:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(34, 197, 94, 0.3);
+}
+
+.capital-display {
+  color: #22c55e;
+  font-size: 1.1rem;
+  padding: 10px 15px;
+  background: rgba(34, 197, 94, 0.1);
+  border-radius: 8px;
+  border-left: 4px solid #22c55e;
+}

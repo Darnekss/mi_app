@@ -1,0 +1,86 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #071827;
+  color: #e6eef8;
+}
+
+.layout {
+  display: flex;
+  height: 100vh;
+}
+
+.error-overlay{background:#1f0b0b;color:#fff;padding:18px;border-radius:8px}
+
+.sidebar {
+  width: 220px;
+  background-color: #0b1b2a;
+  color: #e6eef8;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  text-align: center;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.sidebar li:hover {
+  background-color: #334155;
+}
+
+.content {
+  flex: 1;
+  padding: 40px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, rgba(4,8,12,0.2), transparent);
+}
+/*CSS DE DASHBOART*/
+.dashboard h1 {
+  margin-bottom: 20px;
+}
+
+.cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  padding: 20px;
+  flex: 1 1 200px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Mobile/touch improvements */
+button, .nav-item, .btn-logout, .collapse-btn, .mobile-hamburger { min-height: 44px; }
+button { min-width: 44px; }
+.nav-item { padding: 12px 14px; }
+.content { padding: 20px; }
+
+@media (max-width:480px){
+  .content { padding: 14px; }
+  .cards { gap: 12px }
+  .card { flex: 1 1 100%; }
+}
